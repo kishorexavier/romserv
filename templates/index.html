@@ -1,0 +1,283 @@
+{% include 'header.html' %}
+
+{% load static %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+
+<body>
+<main class="hp">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hp-hero" id="hpHero">
+
+    <!-- Slide 1 -->
+    <div class="hp-slide active">
+      <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1800&q=80" alt="Modern furnished room">
+      <div class="hp-slide-content">
+        <span class="hp-eyebrow"><i></i> Verified listings across the city</span>
+        <h1>Find Your <em>Perfect Stay</em></h1>
+        <p class="sub">Browse PGs, hostels, flats and rentals that fit your budget, with real photos and direct owner contact.</p>
+        <div class="hp-tags"><span>PG</span><span>Hostel</span><span>Flats</span><span>Rentals</span></div>
+        <div class="hp-actions">
+          <a href="{% url 'room_list' %}" class="btn btn-primary">Find Now &rarr;</a>
+          <a href="{% url 'contact' %}" class="btn btn-ghost">Talk to us</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hp-slide">
+      <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1800&q=80" alt="Comfortable living space">
+      <div class="hp-slide-content">
+        <span class="hp-eyebrow"><i></i> Friendly, responsive support</span>
+        <h1>Comfortable <em>Living Spaces</em>, one message away</h1>
+        <p class="sub">Questions about a room or a listing? Reach out and get a quick, helpful reply.</p>
+        <div class="hp-tags"><span>Affordable</span><span>Clean</span><span>Safe</span></div>
+        <div class="hp-actions">
+          <a href="{% url 'contact' %}" class="btn btn-primary">Contact Now &rarr;</a>
+          <a href="{% url 'room_list' %}" class="btn btn-ghost">Browse rooms</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hp-slide">
+      <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1800&q=80" alt="Home services">
+      <div class="hp-slide-content">
+        <span class="hp-eyebrow"><i></i> Trusted local professionals</span>
+        <h1>Book <em>Home Services</em> in minutes</h1>
+        <p class="sub">From a leaking tap to a wiring fix, book skilled professionals without the hassle.</p>
+        <div class="hp-tags"><span>Electrician</span><span>Plumber</span><span>Welder</span></div>
+        <div class="hp-actions">
+          <a href="{% url 'services' %}" class="btn btn-primary">Start Now &rarr;</a>
+          <a href="{% url 'room_list' %}" class="btn btn-ghost">Find a room</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- floating glass cards -->
+    <div class="hp-float f1"><div class="ic">✨</div><div>All-in-One Platform<small>Rooms + services</small></div></div>
+    <div class="hp-float f2"><div class="ic">⭐</div><div>Top Rated Experts<small>Verified &amp; reviewed</small></div></div>
+
+    <!-- controls -->
+    <div class="hp-controls">
+      <div class="wrap">
+        <div class="hp-dots" id="hpDots">
+          <button class="hp-dot active" aria-label="Slide 1"></button>
+          <button class="hp-dot" aria-label="Slide 2"></button>
+          <button class="hp-dot" aria-label="Slide 3"></button>
+        </div>
+        <div class="hp-arrows">
+          <button id="hpPrev" aria-label="Previous slide">❮</button>
+          <button id="hpNext" aria-label="Next slide">❯</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUICK SEARCH ===================== -->
+  <div class="hp-search-wrap">
+    <div class="wrap">
+      <!-- Update the GET parameter names below to match your room_list view filters -->
+      <form class="hp-search" action="{% url 'room_list' %}" method="get">
+        <div class="hp-field">
+          <label for="q-loc">Location</label>
+          <input id="q-loc" type="text" name="location" placeholder="Area, city or landmark">
+        </div>
+        <div class="hp-field">
+          <label for="q-type">Type</label>
+          <select id="q-type" name="type">
+            <option value="">All types</option>
+            <option value="pg">PG</option>
+            <option value="hostel">Hostel</option>
+            <option value="flat">Flat</option>
+            <option value="rental">Rental</option>
+          </select>
+        </div>
+        <div class="hp-field">
+          <label for="q-price">Max budget</label>
+          <select id="q-price" name="max_price">
+            <option value="">Any budget</option>
+            <option value="5000">Up to ₹5,000</option>
+            <option value="10000">Up to ₹10,000</option>
+            <option value="20000">Up to ₹20,000</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== STATS ===================== -->
+  <section class="hp-stats">
+    <div class="wrap">
+      <div class="grid rv">
+        <div><strong data-count="500" data-suffix="+">0</strong><span>Room listings</span></div>
+        <div><strong data-count="120" data-suffix="+">0</strong><span>Service experts</span></div>
+        <div><strong data-count="2000" data-suffix="+">0</strong><span>Happy users</span></div>
+        <div><strong data-count="4.8" data-decimals="1">0</strong><span>Average rating</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CATEGORIES ===================== -->
+  <section class="hp-section">
+    <div class="wrap">
+      <div class="hp-head rv">
+        <span class="hp-kicker">Explore</span>
+        <h2>Whatever you're looking for, it's here</h2>
+        <p>Pick a category to jump straight to matching listings.</p>
+      </div>
+      <div class="hp-cats">
+        <a class="hp-cat rv" href="{% url 'room_list' %}"><div class="ic">🛏️</div><h3>PG</h3><p>Paying guest stays with meals and essentials sorted.</p><span class="go">Browse PGs &rarr;</span></a>
+        <a class="hp-cat rv" href="{% url 'room_list' %}"><div class="ic">🏫</div><h3>Hostel</h3><p>Budget-friendly shared spaces close to campus and work.</p><span class="go">Browse hostels &rarr;</span></a>
+        <a class="hp-cat rv" href="{% url 'room_list' %}"><div class="ic">🏢</div><h3>Flats</h3><p>Private flats for families, couples and working professionals.</p><span class="go">Browse flats &rarr;</span></a>
+        <a class="hp-cat rv" href="{% url 'room_list' %}"><div class="ic">🔑</div><h3>Rentals</h3><p>Short and long-term rentals that suit how you live.</p><span class="go">Browse rentals &rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES (BENTO) ===================== -->
+  <section class="hp-section hp-section-tight">
+    <div class="wrap">
+      <div class="hp-head rv">
+        <span class="hp-kicker">Features</span>
+        <h2>Everything You Need</h2>
+        <p>Smart tools for room discovery and everyday services, all in one place.</p>
+      </div>
+      <div class="hp-bento">
+        <div class="hp-tile t1 rv"><div class="ic">📍</div><h3>Location Search</h3><p>Find rooms exactly where you want to live, near your college, office or family.</p></div>
+        <div class="hp-tile t2 rv"><div class="ic">📞</div><h3>Direct Contact</h3><p>Talk straight to owners. No middlemen and no hidden brokerage.</p></div>
+        <div class="hp-tile t3 rv"><div class="ic">📝</div><h3>Easy Listing</h3><p>Add rooms with details and images in a few clicks.</p></div>
+        <div class="hp-tile t4 rv"><div class="ic">🧹</div><h3>Room Services</h3><p>Food, cleaning and more, available on demand.</p></div>
+        <div class="hp-tile t5 rv"><div class="ic">🎛️</div><h3>Smart Filters</h3><p>Filter by price, type and features to shortlist faster.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="hp-section hp-section-tight">
+    <div class="wrap">
+      <div class="hp-head rv">
+        <span class="hp-kicker">How it works</span>
+        <h2>Move in three simple steps</h2>
+      </div>
+      <div class="hp-steps">
+        <div class="hp-step rv"><div class="num">1</div><h3>Search</h3><p>Set your location, budget and room type to see matching listings.</p></div>
+        <div class="hp-step rv"><div class="num">2</div><h3>Connect</h3><p>Message or call the owner directly and schedule a visit.</p></div>
+        <div class="hp-step rv"><div class="num">3</div><h3>Settle in</h3><p>Move in and book cleaning, repairs and more whenever you need.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <!-- NOTE: sample testimonials. Replace with real reviews from your users. -->
+  <section class="hp-testi">
+    <div class="wrap">
+      <div class="hp-head rv">
+        <span class="hp-kicker">Testimonials</span>
+        <h2>Loved by people who live and work here</h2>
+        <p>What our community says about finding rooms and booking services.</p>
+      </div>
+    </div>
+    <div class="hp-track" id="hpTrack">
+      <div class="hp-tcard"><div class="hp-stars">★★★★★</div><p>Found a clean PG near my office within a day. Talking to the owner directly made everything so much easier.</p><div class="hp-who"><div class="hp-av">AR</div><div><b>Arjun R.</b><small>Software Engineer</small></div></div></div>
+      <div class="hp-tcard"><div class="hp-stars">★★★★★</div><p>The filters saved me hours. I could narrow down by budget and type and had a shortlist in minutes.</p><div class="hp-who"><div class="hp-av">SN</div><div><b>Sneha N.</b><small>Student</small></div></div></div>
+      <div class="hp-tcard"><div class="hp-stars">★★★★★</div><p>Booked a plumber the same evening. Professional, on time and fairly priced. Highly recommend.</p><div class="hp-who"><div class="hp-av">MK</div><div><b>Meera K.</b><small>Homemaker</small></div></div></div>
+      <div class="hp-tcard"><div class="hp-stars">★★★★★</div><p>Listing my rooms was effortless, and I started getting genuine enquiries almost right away.</p><div class="hp-who"><div class="hp-av">DJ</div><div><b>Daniel J.</b><small>Property Owner</small></div></div></div>
+      <div class="hp-tcard"><div class="hp-stars">★★★★★</div><p>Clean design, quick to use, and everything I needed was in one place.</p><div class="hp-who"><div class="hp-av">FT</div><div><b>Fatima T.</b><small>Designer</small></div></div></div>
+    </div>
+    <div class="hp-tnav">
+      <button id="tPrev" aria-label="Previous">❮</button>
+      <button id="tNext" aria-label="Next">❯</button>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="hp-cta">
+    <div class="wrap">
+      <div class="hp-cta-box rv">
+        <h2>Ready to find your next place?</h2>
+        <p>Join thousands of people discovering rooms and trusted services on one simple platform.</p>
+        <div class="row">
+          <a href="{% url 'room_list' %}" class="btn btn-light">Browse rooms</a>
+          <a href="{% url 'services' %}" class="btn btn-ghost">Explore services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- floating plans button -->
+  <a href="{% url 'services' %}" class="hp-plans" id="togglePricing">★ Plans</a>
+
+</main>
+
+<script>
+(function () {
+  /* ---------- hero slider ---------- */
+  var slides = document.querySelectorAll('.hp-slide');
+  var dots = document.querySelectorAll('.hp-dot');
+  var current = 0, timer;
+
+  function show(i) {
+    current = (i + slides.length) % slides.length;
+    slides.forEach(function (s, n) { s.classList.toggle('active', n === current); });
+    dots.forEach(function (d, n) {
+      d.classList.remove('active');
+      if (n === current) { void d.offsetWidth; d.classList.add('active'); } /* restart progress animation */
+    });
+  }
+  function start() { clearInterval(timer); timer = setInterval(function () { show(current + 1); }, 6000); }
+
+  document.getElementById('hpNext').onclick = function () { show(current + 1); start(); };
+  document.getElementById('hpPrev').onclick = function () { show(current - 1); start(); };
+  dots.forEach(function (d, n) { d.onclick = function () { show(n); start(); }; });
+  start();
+
+  /* ---------- testimonials ---------- */
+  var track = document.getElementById('hpTrack');
+  function step(dir) {
+    var card = track.querySelector('.hp-tcard');
+    track.scrollBy({ left: dir * (card.offsetWidth + 20), behavior: 'smooth' });
+  }
+  document.getElementById('tNext').onclick = function () { step(1); };
+  document.getElementById('tPrev').onclick = function () { step(-1); };
+
+  /* ---------- reveal on scroll + counters ---------- */
+  function count(el) {
+    var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || 0, 10);
+    var suffix = el.dataset.suffix || '', t0 = null, dur = 1400;
+    function tick(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(count);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.hp .rv').forEach(function (el, i) {
+    el.style.transitionDelay = ((i % 4) * 80) + 'ms';
+    io.observe(el);
+  });
+})();
+</script>
+
+<!-- Old testimonial/feature scripts removed. Re-enable only if js/test.js is still needed elsewhere:
+<script src="{% static 'js/test.js' %}"></script> -->
+
+</body>
+</html>
+{% include 'footer.html' %}

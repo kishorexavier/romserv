@@ -1,0 +1,518 @@
+{% load static %}
+{% include 'header.html' %}
+
+<title>Premium Services</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   SERVICES – scoped under .sv (matches rooms + profile)
+   ========================================================= */
+.sv {
+  --bg: #f6f6f3;
+  --card: #ffffff;
+  --ink: #0b0f1a;
+  --ink-2: #3b4252;
+  --muted: #7a8194;
+  --line: rgba(15, 23, 42, .08);
+  --brand: #5b4bff;
+  --brand-2: #8b5cf6;
+  --green: #16a34a;
+  --amber: #d97706;
+  --red: #e11d48;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.04);
+  --shadow-lg: 0 2px 4px rgba(15,23,42,.04), 0 24px 48px -16px rgba(15,23,42,.22);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.sv *, .sv *::before, .sv *::after { box-sizing: border-box; }
+.sv h1, .sv h2, .sv h3, .sv h4 { font-family: 'Manrope', 'Inter', sans-serif; margin: 0; letter-spacing: -.025em; }
+.sv p { margin: 0; }
+.sv a { text-decoration: none; color: inherit; }
+.sv button, .sv input, .sv select, .sv textarea { font-family: inherit; }
+.sv svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sv .wrap { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+.sv::before, .sv::after { content: ""; position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5; pointer-events: none; }
+.sv::before { width: 520px; height: 520px; top: -190px; left: -130px; background: #c7d2fe; }
+.sv::after  { width: 460px; height: 460px; top: -120px; right: -110px; background: #f5d0fe; }
+
+/* ---------- header ---------- */
+.sv-top { padding: 72px 0 34px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+.sv-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px;
+  background: rgba(255,255,255,.75); border: 1px solid var(--line); backdrop-filter: blur(10px);
+  font-size: 13px; font-weight: 500; color: var(--ink-2); box-shadow: var(--shadow-sm);
+}
+.sv-pill b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; }
+.sv-pill b svg.i { width: 12px; height: 12px; stroke-width: 2.2; }
+.sv-top h1 { margin-top: 20px; font-size: clamp(2.3rem, 5.2vw, 3.8rem); font-weight: 800; line-height: 1.03; max-width: 720px; }
+.sv-top h1 span { background: linear-gradient(100deg, var(--brand), var(--brand-2) 60%, #d946ef); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sv-top p { margin-top: 16px; color: var(--muted); font-size: 1.06rem; line-height: 1.65; max-width: 520px; }
+
+/* plan usage meter */
+.sv-plan {
+  min-width: 270px; padding: 20px 22px; border-radius: 24px; background: rgba(255,255,255,.85); backdrop-filter: blur(14px);
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm), 0 20px 40px -26px rgba(15,23,42,.35);
+}
+.sv-plan-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.sv-plan small { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sv-plan b { font: 800 1.5rem 'Manrope', sans-serif; }
+.sv-plan b em { font-style: normal; font-size: 1rem; color: var(--muted); font-weight: 600; }
+.sv-meter { height: 8px; margin: 14px 0 12px; border-radius: 99px; background: #ececf4; overflow: hidden; }
+.sv-meter i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--brand), #d946ef); transition: width 1s cubic-bezier(.2,.7,.2,1); }
+.sv-left { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--green); }
+.sv-left svg.i { width: 16px; height: 16px; }
+.sv-left.limit { color: var(--red); }
+.sv-plan.over .sv-meter i { background: var(--red); }
+
+/* ---------- toolbar ---------- */
+.sv-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 10px;
+  border-radius: 22px; background: rgba(255,255,255,.8); backdrop-filter: blur(16px); border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm), 0 18px 40px -24px rgba(15,23,42,.25);
+}
+.sv-search { position: relative; flex: 1 1 320px; max-width: 460px; }
+.sv-search svg.i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.sv-search input {
+  width: 100%; padding: 14px 18px 14px 46px; border-radius: 14px; border: 1px solid transparent; background: #efefeb;
+  font-size: 14.5px; color: var(--ink); outline: 0; transition: all .2s;
+}
+.sv-search input::placeholder { color: var(--muted); }
+.sv-search input:focus { background: #fff; border-color: rgba(91,75,255,.4); box-shadow: 0 0 0 4px rgba(91,75,255,.12); }
+
+.sv-chips { display: flex; gap: 6px; padding: 4px; background: #efefeb; border-radius: 16px; }
+.sv-chips button {
+  padding: 10px 18px; border: 0; border-radius: 12px; background: transparent; font-size: 14px; font-weight: 600;
+  color: var(--muted); cursor: pointer; transition: all .2s;
+}
+.sv-chips button:hover { color: var(--ink); }
+.sv-chips button.active { background: var(--ink); color: #fff; box-shadow: 0 8px 20px -8px rgba(11,15,26,.6); }
+
+/* ---------- grid ---------- */
+.sv-results { padding: 38px 0 100px; }
+.sv-meta { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+.sv-meta h2 { font-size: 1.5rem; font-weight: 800; }
+.sv-meta span { font-size: 14px; color: var(--muted); }
+.sv-meta span b { color: var(--ink); font-weight: 600; }
+.sv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+
+.sv-card {
+  display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 10px;
+  box-shadow: var(--shadow-sm); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s;
+  opacity: 0; transform: translateY(24px); animation: svIn .7s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.sv-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+@keyframes svIn { to { opacity: 1; transform: none; } }
+
+.sv-media { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: linear-gradient(135deg, #e0e7ff, #fae8ff); }
+.sv-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.sv-card:hover .sv-media img { transform: scale(1.07); }
+.sv-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.2), transparent 40%, transparent 65%, rgba(0,0,0,.25)); pointer-events: none; }
+.sv-ph { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(91,75,255,.5); }
+.sv-ph svg.i { width: 44px; height: 44px; stroke-width: 1.3; }
+
+.sv-status {
+  position: absolute; z-index: 2; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px;
+  border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); color: var(--ink);
+}
+.sv-status i { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; }
+.sv-status.available i { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.22); }
+.sv-status.busy i { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.22); }
+.sv-status.offline i { background: #94a3b8; box-shadow: 0 0 0 3px rgba(148,163,184,.25); }
+.sv-rate {
+  position: absolute; z-index: 2; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px;
+  border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(15,18,38,.72); color: #fff; backdrop-filter: blur(10px);
+}
+.sv-rate svg.i { width: 14px; height: 14px; fill: #fbbf24; stroke: #fbbf24; }
+
+.sv-info { padding: 18px 12px 8px; display: flex; flex-direction: column; flex: 1; }
+.sv-info h3 { font-size: 1.22rem; font-weight: 700; line-height: 1.3; }
+.sv-dur { margin-top: 8px; display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+.sv-dur svg.i { width: 15px; height: 15px; color: var(--brand); }
+.sv-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 20px; padding-top: 18px; border-top: 1px dashed rgba(15,23,42,.12); }
+.sv-price { font: 800 1.45rem 'Manrope', sans-serif; letter-spacing: -.03em; line-height: 1; }
+.sv-price small { display: block; margin-top: 5px; font: 500 12px 'Inter', sans-serif; letter-spacing: 0; color: var(--muted); }
+.sv-book {
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 8px 8px 18px; border: 0; border-radius: 999px; cursor: pointer;
+  font-size: 14px; font-weight: 600; background: #f1f1ed; color: var(--ink); transition: background .3s, color .3s;
+}
+.sv-book span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; transition: transform .35s, background .3s; }
+.sv-book svg.i { width: 16px; height: 16px; stroke-width: 2; }
+.sv-card:hover .sv-book:not(:disabled) { background: rgba(91,75,255,.1); color: var(--brand); }
+.sv-card:hover .sv-book:not(:disabled) span { background: linear-gradient(135deg, var(--brand), var(--brand-2)); transform: rotate(45deg); }
+.sv-book:disabled { opacity: .5; cursor: not-allowed; }
+
+.sv-empty { grid-column: 1 / -1; text-align: center; padding: 80px 24px; border-radius: 32px; background: rgba(255,255,255,.7); border: 1px dashed rgba(15,23,42,.18); }
+.sv-ring { width: 80px; height: 80px; margin: 0 auto 22px; border-radius: 26px; display: grid; place-items: center; color: var(--brand); background: linear-gradient(135deg, rgba(91,75,255,.12), rgba(217,70,239,.12)); border: 1px solid rgba(91,75,255,.18); }
+.sv-ring svg.i { width: 32px; height: 32px; stroke-width: 1.5; }
+.sv-empty h3 { font-size: 1.4rem; font-weight: 800; }
+.sv-empty p { margin: 8px auto 0; max-width: 380px; color: var(--muted); line-height: 1.6; }
+
+/* ---------- modals ---------- */
+.sv-overlay {
+  position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(11,15,26,.55); backdrop-filter: blur(8px);
+}
+.sv-overlay.open { display: flex; animation: svFade .25s ease; }
+@keyframes svFade { from { opacity: 0; } to { opacity: 1; } }
+.sv-sheet {
+  width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 30px;
+  box-shadow: 0 40px 90px -20px rgba(0,0,0,.45); animation: svUp .4s cubic-bezier(.2,.7,.2,1);
+  font-family: 'Inter', system-ui, sans-serif; color: var(--ink);
+}
+@keyframes svUp { from { opacity: 0; transform: translateY(30px) scale(.97); } to { opacity: 1; transform: none; } }
+.sv-sheet h2, .sv-sheet h3 { font-family: 'Manrope', sans-serif; letter-spacing: -.025em; margin: 0; }
+.sv-sheet * { box-sizing: border-box; font-family: inherit; }
+.sv-sheet h2 { font-family: 'Manrope', sans-serif; }
+.sv-sheet svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.sv-mhead { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 26px 28px 0; }
+.sv-mhead small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin-bottom: 6px; }
+.sv-mhead h2 { font-size: 1.5rem; font-weight: 800; }
+.sv-x { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #f1f1ed; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background .2s, transform .2s; flex: none; }
+.sv-x:hover { background: #e5e5df; transform: rotate(90deg); }
+
+.sv-form { padding: 22px 28px 28px; display: grid; gap: 14px; }
+.sv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sv-field label { display: block; margin-bottom: 7px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.sv-in { position: relative; }
+.sv-in svg.i { position: absolute; left: 14px; top: 15px; color: var(--muted); pointer-events: none; }
+.sv-in input, .sv-in select, .sv-in textarea {
+  width: 100%; padding: 13px 14px 13px 44px; border-radius: 14px; border: 1px solid #e4e4de; background: #fafaf7;
+  font-size: 14.5px; color: var(--ink); outline: 0; transition: all .2s; appearance: none; -webkit-appearance: none;
+}
+.sv-in textarea { min-height: 90px; resize: vertical; }
+.sv-in input:focus, .sv-in select:focus, .sv-in textarea:focus { background: #fff; border-color: rgba(91,75,255,.5); box-shadow: 0 0 0 4px rgba(91,75,255,.12); }
+.sv-in.sel::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+
+.sv-terms { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; cursor: pointer; }
+.sv-terms input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--brand); flex: none; }
+.sv-confirm {
+  margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px 20px; border: 0; border-radius: 16px;
+  font-size: 15.5px; font-weight: 600; color: #fff; cursor: pointer; background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 14px 28px -12px rgba(91,75,255,.7); transition: transform .25s, box-shadow .25s;
+}
+.sv-confirm:hover { transform: translateY(-2px); box-shadow: 0 20px 34px -12px rgba(91,75,255,.8); }
+
+/* success */
+.sv-success { text-align: center; padding: 38px 30px 30px; max-width: 420px; }
+.sv-tick { width: 76px; height: 76px; margin: 0 auto 20px; border-radius: 50%; display: grid; place-items: center; background: #e8f8ee; color: var(--green); animation: svPop .6s cubic-bezier(.2,.9,.3,1.4); }
+.sv-tick svg.i { width: 36px; height: 36px; stroke-width: 2.2; }
+@keyframes svPop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.sv-success h2 { font-size: 1.5rem; font-weight: 800; }
+.sv-success > p { margin-top: 6px; color: var(--muted); font-size: 14.5px; }
+.sv-recap { margin: 22px 0; padding: 6px 18px; border-radius: 18px; background: #f8f8f5; border: 1px solid var(--line); text-align: left; }
+.sv-recap div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; font-size: 14px; }
+.sv-recap div + div { border-top: 1px dashed rgba(15,23,42,.12); }
+.sv-recap span { color: var(--muted); }
+.sv-recap b { font-weight: 600; text-align: right; word-break: break-all; }
+.sv-ok { width: 100%; padding: 15px; border: 0; border-radius: 16px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform .2s; }
+.sv-ok:hover { transform: translateY(-2px); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1020px) { .sv-grid { grid-template-columns: repeat(2, 1fr); } .sv-top { grid-template-columns: 1fr; } .sv-plan { max-width: 360px; } }
+@media (max-width: 640px) {
+  .sv .wrap { padding: 0 16px; }
+  .sv-top { padding: 52px 0 26px; }
+  .sv-grid { grid-template-columns: 1fr; gap: 20px; }
+  .sv-search { max-width: none; }
+  .sv-chips { width: 100%; }
+  .sv-chips button { flex: 1; padding: 10px 6px; }
+  .sv-row { grid-template-columns: 1fr; }
+  .sv-mhead { padding: 22px 20px 0; }
+  .sv-form { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv *, .sv *::before, .sv *::after, .sv-sheet, .sv-overlay { animation: none !important; transition: none !important; }
+  .sv-card { opacity: 1; transform: none; }
+}
+</style>
+
+<body>
+
+<!-- ===== ICON SPRITE ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="s-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1Z"/></symbol>
+  <symbol id="s-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="s-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="s-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="s-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="s-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="s-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="s-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="s-note" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="s-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="s-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></symbol>
+  <symbol id="s-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3Z"/><path d="M14.7 6.3a4 4 0 0 1 5-1.6l-2.4 2.4 1.6 1.6 2.4-2.4a4 4 0 0 1-1.6 5"/></symbol>
+  <symbol id="s-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+
+<main class="sv">
+
+  <!-- ===== TOP ===== -->
+  <section class="wrap sv-top">
+    <div>
+      <span class="sv-pill"><b><svg class="i"><use href="#s-bolt"/></svg></b> Trusted professionals, booked in minutes</span>
+      <h1>Premium <span>home services,</span> on demand.</h1>
+      <p>Electricians, plumbers and more. Pick a service, choose a time slot and we take care of the rest.</p>
+    </div>
+
+    {% if request.user.is_authenticated %}
+    <div class="sv-plan {% if remaining <= 0 %}over{% endif %}">
+      <div class="sv-plan-row">
+        <small>Your plan</small>
+        <b>{{ used }} <em>/ {{ limit }}</em></b>
+      </div>
+      <div class="sv-meter"><i class="sv-meter-fill" data-usage="{{ usage_percent }}"></i></div>
+      {% if remaining > 0 %}
+        <span class="sv-left"><svg class="i"><use href="#s-check"/></svg> {{ remaining }} booking{{ remaining|pluralize }} left</span>
+      {% else %}
+        <span class="sv-left limit"><svg class="i"><use href="#s-shield"/></svg> Limit reached</span>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+
+  <div class="wrap">
+
+    <!-- ===== TOOLBAR ===== -->
+    <div class="sv-bar">
+      <div class="sv-search">
+        <svg class="i"><use href="#s-search"/></svg>
+        <input type="text" id="search" placeholder="Search services..." autocomplete="off">
+      </div>
+      <div class="sv-chips" id="chips">
+        <button type="button" class="active" data-filter="all">All</button>
+        <button type="button" data-filter="available">Available</button>
+        <button type="button" data-filter="busy">Busy</button>
+      </div>
+    </div>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="sv-results">
+      <div class="sv-meta">
+        <h2>All Services</h2>
+        <span><b id="count">{{ services|length }}</b> service<span id="plural">{{ services|length|pluralize }}</span> found</span>
+      </div>
+
+      <div class="sv-grid" id="services">
+
+        {% for service in services %}
+        <article class="sv-card"
+                 data-name="{{ service.name|lower }}"
+                 data-id="{{ service.id }}"
+                 data-status="{{ service.status|lower }}"
+                 style="animation-delay: {{ forloop.counter0|add:'1' }}00ms;">
+
+          <div class="sv-media">
+            {% if service.image %}
+              <img src="{{ service.image.url }}" alt="{{ service.name }}" loading="lazy">
+            {% else %}
+              <div class="sv-ph"><svg class="i"><use href="#s-wrench"/></svg></div>
+            {% endif %}
+            <span class="sv-status {{ service.status|lower }}"><i></i> {{ service.status }}</span>
+            <span class="sv-rate"><svg class="i"><use href="#s-star"/></svg> {{ service.rating }}</span>
+          </div>
+
+          <div class="sv-info">
+            <h3>{{ service.name }}</h3>
+            <span class="sv-dur"><svg class="i"><use href="#s-clock"/></svg> {{ service.duration }}</span>
+
+            <div class="sv-foot">
+              <div class="sv-price">₹{{ service.price }}<small>per service</small></div>
+
+              {% if user.is_authenticated %}
+                <button type="button" class="sv-book" data-book="{{ service.id }}" {% if service.status == 'Offline' %}disabled{% endif %}>
+                  {% if service.status == 'Offline' %}Unavailable{% else %}Book Now{% endif %}
+                  <span><svg class="i"><use href="#s-arrow"/></svg></span>
+                </button>
+              {% else %}
+                <a href="{% url 'login' %}?next=/services/" class="sv-book">Book Now <span><svg class="i"><use href="#s-arrow"/></svg></span></a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+        {% empty %}
+          <div class="sv-empty">
+            <div class="sv-ring"><svg class="i"><use href="#s-wrench"/></svg></div>
+            <h3>No services listed yet</h3>
+            <p>New services are added regularly. Please check back soon.</p>
+          </div>
+        {% endfor %}
+
+        <div class="sv-empty" id="noResults" style="display:none">
+          <div class="sv-ring"><svg class="i"><use href="#s-search"/></svg></div>
+          <h3>No matching services</h3>
+          <p>Try a different search term or filter.</p>
+        </div>
+
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ===== BOOKING MODAL ===== -->
+<div class="sv-overlay" id="modal" aria-hidden="true">
+  <div class="sv-sheet" role="dialog" aria-modal="true" aria-labelledby="serviceTitle">
+
+    <div class="sv-mhead">
+      <div>
+        <small>Book a service</small>
+        <h2 id="serviceTitle">Book Service</h2>
+      </div>
+      <button type="button" class="sv-x" id="closeModal" aria-label="Close"><svg class="i"><use href="#s-x"/></svg></button>
+    </div>
+
+    <form method="POST" class="sv-form">
+      {% csrf_token %}
+
+      <div class="sv-row">
+        <div class="sv-field">
+          <label for="f-name">Full name</label>
+          <div class="sv-in"><svg class="i"><use href="#s-user"/></svg><input id="f-name" type="text" name="name" placeholder="Your name" required></div>
+        </div>
+        <div class="sv-field">
+          <label for="f-phone">Phone number</label>
+          <div class="sv-in"><svg class="i"><use href="#s-phone"/></svg><input id="f-phone" type="tel" name="phone" placeholder="+91 00000 00000" required></div>
+        </div>
+      </div>
+
+      <div class="sv-field">
+        <label for="f-address">Address</label>
+        <div class="sv-in"><svg class="i"><use href="#s-pin"/></svg><input id="f-address" type="text" name="address" placeholder="House no., street, area" required></div>
+      </div>
+
+      <!-- SEND SERVICE -->
+      <input type="hidden" name="service" id="serviceInput">
+
+      <div class="sv-row">
+        <div class="sv-field">
+          <label for="f-date">Date</label>
+          <div class="sv-in"><svg class="i"><use href="#s-cal"/></svg><input id="f-date" type="date" name="date" required></div>
+        </div>
+        <div class="sv-field">
+          <label for="f-time">Time slot</label>
+          <div class="sv-in sel"><svg class="i"><use href="#s-clock"/></svg>
+            <select id="f-time" name="time" required>
+              <option value="">Select slot</option>
+              <option>Morning (8AM - 12PM)</option>
+              <option>Afternoon (12PM - 4PM)</option>
+              <option>Evening (4PM - 8PM)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="sv-field">
+        <label for="f-notes">Additional notes <span style="color:#7a8194;font-weight:400">(optional)</span></label>
+        <div class="sv-in"><svg class="i"><use href="#s-note"/></svg><textarea id="f-notes" name="notes" placeholder="Anything the professional should know"></textarea></div>
+      </div>
+
+      <label class="sv-terms"><input type="checkbox" id="terms" required> I agree to the Terms &amp; Conditions</label>
+
+      <button type="submit" class="sv-confirm">Confirm Booking <svg class="i"><use href="#s-arrow"/></svg></button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== SUCCESS MODAL ===== -->
+<div class="sv-overlay" id="successModal" aria-hidden="true">
+  <div class="sv-sheet sv-success" role="dialog" aria-modal="true">
+    <div class="sv-tick"><svg class="i"><use href="#s-check"/></svg></div>
+    <h2>Booking Confirmed</h2>
+    <p>We've received your request. Details below.</p>
+    <div class="sv-recap" id="bookingDetails"></div>
+    <button type="button" class="sv-ok" id="successOk">Done</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var modal = document.getElementById('modal');
+  var success = document.getElementById('successModal');
+
+  function openOv(el) { el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+  function closeOv(el) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+
+  /* ---- booking modal ---- */
+  var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  document.getElementById('f-date').min = today.toISOString().split('T')[0];
+
+  document.querySelectorAll('[data-book]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.sv-card');
+      document.getElementById('serviceTitle').textContent = card.querySelector('h3').textContent.trim();
+      document.getElementById('serviceInput').value = card.dataset.id;  // send ID to backend
+      openOv(modal);
+    });
+  });
+  document.getElementById('closeModal').addEventListener('click', function () { closeOv(modal); });
+  [modal, success].forEach(function (ov) {
+    ov.addEventListener('click', function (e) { if (e.target === ov) closeOv(ov); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeOv(modal); closeOv(success); }
+  });
+  document.getElementById('successOk').addEventListener('click', function () { closeOv(success); });
+
+  /* ---- success message (format: bookingId|date|time) ---- */
+  {% if messages %}{% for message in messages %}{% if forloop.first %}
+  (function () {
+    var data = "{{ message|escapejs }}".split("|");
+    if (data.length < 3) return;
+    var wrap = document.getElementById('bookingDetails');
+    [['Booking ID', data[0]], ['Date', data[1]], ['Time', data[2]]].forEach(function (r) {
+      var row = document.createElement('div');
+      var k = document.createElement('span'); k.textContent = r[0];
+      var v = document.createElement('b'); v.textContent = r[1];
+      row.appendChild(k); row.appendChild(v); wrap.appendChild(row);
+    });
+    openOv(success);
+  })();
+  {% endif %}{% endfor %}{% endif %}
+
+  /* ---- search + status filter ---- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.sv-card'));
+  var input = document.getElementById('search');
+  var chips = document.querySelectorAll('#chips button');
+  var filter = 'all';
+
+  function apply() {
+    var q = input.value.trim().toLowerCase(), n = 0;
+    cards.forEach(function (c) {
+      var ok = c.dataset.name.indexOf(q) > -1 && (filter === 'all' || c.dataset.status === filter);
+      c.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    document.getElementById('count').textContent = n;
+    document.getElementById('plural').textContent = n === 1 ? '' : 's';
+    document.getElementById('noResults').style.display = (cards.length && n === 0) ? '' : 'none';
+  }
+  input.addEventListener('input', apply);
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      chips.forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active'); filter = b.dataset.filter; apply();
+    });
+  });
+})();
+
+document.querySelectorAll('.sv-meter-fill').forEach(function (meter) {
+  var usage = parseInt(meter.dataset.usage || '0', 10);
+  meter.style.width = Math.min(100, Math.max(0, usage)) + '%';
+});
+</script>
+
+</body>
+</html>
+{% include 'footer.html' %}

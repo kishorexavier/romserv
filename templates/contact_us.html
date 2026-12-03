@@ -1,0 +1,322 @@
+{% include 'header.html' %}
+{% load static %}
+
+<title>Contact Us</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+.ct {
+  --bg: #f6f6f3; --card: #ffffff; --ink: #0b0f1a; --ink-2: #3b4252; --muted: #7a8194;
+  --line: rgba(15, 23, 42, .08); --brand: #5b4bff; --brand-2: #8b5cf6; --green: #16a34a;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.04);
+  --shadow-lg: 0 2px 4px rgba(15,23,42,.04), 0 30px 60px -24px rgba(15,23,42,.28);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg);
+  min-height: 100vh; position: relative; overflow: hidden; -webkit-font-smoothing: antialiased;
+}
+.ct *, .ct *::before, .ct *::after { box-sizing: border-box; }
+.ct h1, .ct h2, .ct h3 { font-family: 'Manrope', 'Inter', sans-serif; margin: 0; letter-spacing: -.025em; }
+.ct p { margin: 0; }
+.ct a { text-decoration: none; color: inherit; }
+.ct button, .ct input, .ct textarea, .ct select { font-family: inherit; }
+.ct svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ct .wrap { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+/* ---------- hero ---------- */
+.ct-hero-bg {
+  position: relative; overflow: hidden; color: #fff; text-align: center; padding: 96px 0 150px;
+  background:
+    linear-gradient(180deg, rgba(9,11,24,.78), rgba(9,11,24,.9)),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80') center/cover;
+}
+.ct-hero-bg::before { content: ""; position: absolute; width: 520px; height: 520px; top: -200px; left: -120px; border-radius: 50%; background: rgba(91,75,255,.55); filter: blur(100px); }
+.ct-hero-bg::after  { content: ""; position: absolute; width: 460px; height: 460px; bottom: -220px; right: -100px; border-radius: 50%; background: rgba(217,70,239,.45); filter: blur(100px); }
+.ct-hero-bg .wrap { z-index: 1; }
+.ct-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(10px); font-size: 13px; font-weight: 500; }
+.ct-pill i { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,.25); }
+.ct-hero-bg h1 { margin-top: 22px; font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 800; line-height: 1.02; }
+.ct-hero-bg h1 span { background: linear-gradient(90deg, #a5b4fc, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ct-hero-bg p { margin: 18px auto 0; max-width: 520px; color: rgba(255,255,255,.78); font-size: 1.1rem; line-height: 1.65; }
+
+/* ---------- main grid (overlaps hero) ---------- */
+.ct-main { margin-top: -90px; padding-bottom: 28px; }
+.ct-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; align-items: stretch; }
+
+.ct-card { background: var(--card); border: 1px solid var(--line); border-radius: 32px; padding: 34px; box-shadow: var(--shadow-lg); }
+.ct-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #eceaff; color: var(--brand); font-size: 12.5px; font-weight: 600; }
+.ct-card h2 { margin-top: 16px; font-size: 1.7rem; font-weight: 800; }
+.ct-card > p { margin-top: 8px; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+
+/* details */
+.ct-list { display: grid; gap: 12px; margin-top: 24px; }
+.ct-item { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 20px; background: #f8f8f5; border: 1px solid var(--line); transition: transform .3s cubic-bezier(.2,.7,.2,1), background .3s, box-shadow .3s; }
+.ct-item:hover { transform: translateX(6px); background: #fff; box-shadow: var(--shadow-sm); }
+.ct-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+.ct-ico svg.i { width: 20px; height: 20px; }
+.ct-ico.a { background: #eceaff; color: var(--brand); }
+.ct-ico.b { background: #ffeef2; color: #e11d48; }
+.ct-ico.c { background: #e8f8ee; color: var(--green); }
+.ct-ico.d { background: #fff4e0; color: #d97706; }
+.ct-ico.e { background: #e0f2fe; color: #0284c7; }
+.ct-item span { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ct-item strong { display: block; margin-top: 4px; font-size: 15px; font-weight: 600; word-break: break-word; }
+
+.ct-social { margin-top: 26px; padding-top: 22px; border-top: 1px dashed rgba(15,23,42,.14); }
+.ct-social small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.ct-social div { display: flex; gap: 10px; }
+.ct-social a { display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; border-radius: 14px; font-size: 13.5px; font-weight: 600; background: #f1f1ed; color: var(--ink); transition: all .25s; }
+.ct-social a:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+.ct-social svg.i { width: 16px; height: 16px; }
+
+/* form */
+.ct-fields { display: grid; gap: 16px; margin-top: 26px; }
+.ct-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ct-field label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.ct-in { position: relative; }
+.ct-in > svg.i { position: absolute; left: 16px; top: 17px; color: var(--muted); pointer-events: none; transition: color .2s; }
+.ct-in input, .ct-in textarea, .ct-in select {
+  width: 100%; padding: 15px 16px 15px 48px; border-radius: 16px; border: 1px solid #e4e4de; background: #fafaf7;
+  font-size: 15px; color: var(--ink); outline: 0; transition: all .2s; appearance: none; -webkit-appearance: none;
+}
+.ct-in textarea { min-height: 150px; resize: vertical; line-height: 1.6; }
+.ct-in input::placeholder, .ct-in textarea::placeholder { color: #a3a8b8; }
+.ct-in input:focus, .ct-in textarea:focus, .ct-in select:focus { background: #fff; border-color: rgba(91,75,255,.5); box-shadow: 0 0 0 4px rgba(91,75,255,.12); }
+.ct-in:focus-within > svg.i { color: var(--brand); }
+.ct-in.sel::after { content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+
+.ct-send {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 60px; border: 0; border-radius: 18px; cursor: pointer;
+  font-size: 16px; font-weight: 600; color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2) 60%, #d946ef);
+  box-shadow: 0 16px 32px -12px rgba(91,75,255,.8); transition: transform .25s, box-shadow .25s;
+}
+.ct-send:hover { transform: translateY(-3px); box-shadow: 0 22px 38px -12px rgba(91,75,255,.9); }
+.ct-send svg.i { width: 19px; height: 19px; stroke-width: 2; }
+
+/* success state */
+.ct-done { display: none; text-align: center; padding: 50px 10px 30px; }
+.ct-done.show { display: block; animation: ctUp .5s cubic-bezier(.2,.7,.2,1); }
+.ct-tick { width: 84px; height: 84px; margin: 0 auto 24px; border-radius: 50%; display: grid; place-items: center; background: #e8f8ee; color: var(--green); animation: ctPop .6s cubic-bezier(.2,.9,.3,1.4); }
+.ct-tick svg.i { width: 38px; height: 38px; stroke-width: 2.2; }
+.ct-done h3 { font-size: 1.6rem; font-weight: 800; }
+.ct-done p { margin: 10px auto 0; max-width: 340px; color: var(--muted); line-height: 1.6; }
+.ct-again { margin-top: 26px; padding: 14px 26px; border: 0; border-radius: 14px; background: var(--ink); color: #fff; font-size: 14.5px; font-weight: 600; cursor: pointer; transition: transform .2s; }
+.ct-again:hover { transform: translateY(-2px); }
+@keyframes ctUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes ctPop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ---------- extra boxes ---------- */
+.ct-extra { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+.ct-box { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 30px; text-align: center; box-shadow: var(--shadow-sm); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+.ct-box:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.ct-box .ct-ico { width: 60px; height: 60px; border-radius: 20px; margin: 0 auto 20px; }
+.ct-box .ct-ico svg.i { width: 26px; height: 26px; }
+.ct-box h3 { font-size: 1.15rem; font-weight: 800; }
+.ct-box p { margin-top: 8px; color: var(--muted); font-size: 14.5px; }
+
+/* ---------- map ---------- */
+.ct-map-sec { padding: 28px 0 100px; }
+.ct-map { position: relative; border-radius: 32px; overflow: hidden; padding: 10px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.ct-map iframe { display: block; width: 100%; height: 420px; border: 0; border-radius: 24px; }
+.ct-map-tag { position: absolute; z-index: 2; left: 28px; top: 28px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 16px; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); box-shadow: 0 14px 30px -12px rgba(15,23,42,.35); font-size: 14px; font-weight: 600; }
+.ct-map-tag svg.i { color: var(--brand); }
+
+/* ---------- scroll reveal ---------- */
+.ct .rv { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.ct .rv.in { opacity: 1; transform: none; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+  .ct-grid { grid-template-columns: 1fr; }
+  .ct-extra { grid-template-columns: 1fr; }
+  .ct-hero-bg { padding: 72px 0 130px; }
+}
+@media (max-width: 600px) {
+  .ct .wrap { padding: 0 16px; }
+  .ct-row { grid-template-columns: 1fr; }
+  .ct-card { padding: 24px 20px; border-radius: 26px; }
+  .ct-social div { flex-wrap: wrap; }
+  .ct-map iframe { height: 320px; }
+  .ct-map-tag { left: 20px; top: 20px; padding: 10px 14px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct *, .ct *::before, .ct *::after { transition: none !important; animation: none !important; }
+  .ct .rv { opacity: 1; transform: none; }
+}
+</style>
+
+<body>
+
+<!-- ICON SPRITE -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="c-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="c-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="c-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="c-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="c-headset" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/><path d="M21 19a4 4 0 0 1-4 4h-3"/></symbol>
+  <symbol id="c-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="c-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="c-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+  <symbol id="c-send" viewBox="0 0 24 24"><path d="m22 2-11 11"/><path d="M22 2 15 22l-4-9-9-4Z"/></symbol>
+  <symbol id="c-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="c-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></symbol>
+  <symbol id="c-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="c-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></symbol>
+  <symbol id="c-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
+  <symbol id="c-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="c-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+</svg>
+
+<main class="ct">
+
+  <!-- ===== HERO ===== -->
+  <section class="ct-hero-bg">
+    <div class="wrap">
+      <span class="ct-pill"><i></i> We usually reply within 24 hours</span>
+      <h1>Contact <span>Us</span></h1>
+      <p>Let's connect and grow together.</p>
+    </div>
+  </section>
+
+  <div class="wrap ct-main">
+
+    <div class="ct-grid">
+
+      <!-- ===== DETAILS ===== -->
+      <div class="ct-card rv">
+        <span class="ct-badge">Contact Details</span>
+        <h2>Get in Touch</h2>
+        <p>Reach us any way that suits you.</p>
+
+        <div class="ct-list">
+          <div class="ct-item"><div class="ct-ico a"><svg class="i"><use href="#c-pin"/></svg></div><div><span>Address</span><strong>Kakkanad, Ernakulam, Kerala</strong></div></div>
+          <div class="ct-item"><div class="ct-ico b"><svg class="i"><use href="#c-mail"/></svg></div><div><span>Email</span><strong>support@yourwebsite.com</strong></div></div>
+          <div class="ct-item"><div class="ct-ico c"><svg class="i"><use href="#c-phone"/></svg></div><div><span>Phone</span><strong>+91 9876543210</strong></div></div>
+          <div class="ct-item"><div class="ct-ico d"><svg class="i"><use href="#c-clock"/></svg></div><div><span>Working Hours</span><strong>Mon - Sat: 9 AM - 7 PM</strong></div></div>
+          <div class="ct-item"><div class="ct-ico e"><svg class="i"><use href="#c-headset"/></svg></div><div><span>Support</span><strong>24/7 Available</strong></div></div>
+        </div>
+
+        <div class="ct-social">
+          <small>Follow Us</small>
+          <div>
+            <a href="#"><svg class="i"><use href="#c-insta"/></svg> Instagram</a>
+            <a href="#"><svg class="i"><use href="#c-fb"/></svg> Facebook</a>
+            <a href="#"><svg class="i"><use href="#c-in"/></svg> LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FORM ===== -->
+      <div class="ct-card rv">
+        <span class="ct-badge">Send Message</span>
+
+        <div id="formWrap">
+          <h2>Write to us</h2>
+          <p>Fill in the form and we'll get back to you.</p>
+
+          <form id="contactForm">
+            {% csrf_token %}
+            <div class="ct-fields">
+
+              <div class="ct-row">
+                <div class="ct-field">
+                  <label for="name">Full name</label>
+                  <div class="ct-in"><svg class="i"><use href="#c-user"/></svg>
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+                  </div>
+                </div>
+                <div class="ct-field">
+                  <label for="email">Email address</label>
+                  <div class="ct-in"><svg class="i"><use href="#c-mail"/></svg>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ct-field">
+                <label for="topic">Topic</label>
+                <div class="ct-in sel"><svg class="i"><use href="#c-tag"/></svg>
+                  <select id="topic" name="subject">
+                    <option>General Inquiry</option>
+                    <option>Support</option>
+                    <option>Business</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="ct-field">
+                <label for="message">Your message</label>
+                <div class="ct-in"><svg class="i"><use href="#c-msg"/></svg>
+                  <textarea id="message" name="message" placeholder="Tell us how we can help..." required></textarea>
+                </div>
+              </div>
+
+              <button type="submit" class="ct-send">Send Message <svg class="i"><use href="#c-send"/></svg></button>
+            </div>
+          </form>
+        </div>
+
+        <!-- success state -->
+        <div class="ct-done" id="successMsg">
+          <div class="ct-tick"><svg class="i"><use href="#c-check"/></svg></div>
+          <h3>Message sent successfully!</h3>
+          <p>Thanks for reaching out. We'll get back to you soon.</p>
+          <button type="button" class="ct-again" id="again">Send another message</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== EXTRA BOXES ===== -->
+    <div class="ct-extra">
+      <div class="ct-box rv"><div class="ct-ico a"><svg class="i"><use href="#c-bolt"/></svg></div><h3>Fast Response</h3><p>Reply within 24 hours</p></div>
+      <div class="ct-box rv"><div class="ct-ico c"><svg class="i"><use href="#c-shield"/></svg></div><h3>Secure</h3><p>Safe &amp; protected data</p></div>
+      <div class="ct-box rv"><div class="ct-ico d"><svg class="i"><use href="#c-users"/></svg></div><h3>Trusted</h3><p>1000+ clients trust us</p></div>
+    </div>
+  </div>
+
+  <!-- ===== MAP ===== -->
+  <section class="ct-map-sec">
+    <div class="wrap">
+      <div class="ct-map rv">
+        <span class="ct-map-tag"><svg class="i"><use href="#c-pin"/></svg> Kakkanad, Ernakulam</span>
+        <iframe src="https://maps.google.com/maps?q=kakkanad%20ernakulam&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Our location"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// form (front-end only, same as before)
+const form = document.getElementById("contactForm");
+const success = document.getElementById("successMsg");
+const formWrap = document.getElementById("formWrap");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  formWrap.style.display = "none";
+  success.classList.add("show");
+  form.reset();
+});
+document.getElementById("again").addEventListener("click", function () {
+  success.classList.remove("show");
+  formWrap.style.display = "";
+});
+
+// scroll animation
+const io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (en) {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".ct .rv").forEach(function (el, i) {
+  el.style.transitionDelay = ((i % 3) * 90) + "ms";
+  io.observe(el);
+});
+</script>
+
+</body>
+</html>
+{% include 'footer.html' %}

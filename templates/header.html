@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoomServe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/header-modern.css' %}">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="spinner"></div>
+</div>
+
+<!-- ===== ICON SPRITE ===== -->
+<svg class="sprite-hidden" width="0" height="0" aria-hidden="true">
+  <symbol id="h-logo" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 21v-6h6v6"/></symbol>
+  <symbol id="h-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="h-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="h-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="h-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="h-bed" viewBox="0 0 24 24"><path d="M2 20v-9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9"/><path d="M2 16h20"/><path d="M6 9V6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3"/></symbol>
+  <symbol id="h-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+  <symbol id="h-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+  <symbol id="h-login" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+
+<!-- ===== NAVBAR ===== -->
+{% url 'room_list' as rooms_url %}
+{% url 'services' as services_url %}
+{% url 'contact' as contact_url %}
+{% url 'plans' as plans_url %}
+
+<header class="rs-head" id="rsHead">
+  <div class="rs-bar">
+
+    <!-- LOGO (left) -->
+    <a href="/" class="rs-logo logo1">
+      <span class="rs-mark"><svg class="i"><use href="#h-logo"/></svg></span>
+      <span>Room<em>Serve</em></span>
+    </a>
+
+    <!-- LINKS (center) -->
+    <ul class="rs-links" id="rsLinks">
+      <span class="rs-ind" id="rsInd"></span>
+      <li><a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+      <li><a href="{{ rooms_url }}" class="{% if request.path == rooms_url %}active{% endif %}">Rooms</a></li>
+      <li><a href="{{ services_url }}" class="{% if request.path == services_url %}active{% endif %}">Services</a></li>
+      <li><a href="{{ contact_url }}" class="{% if request.path == contact_url %}active{% endif %}">Contact us</a></li>
+      <li><a href="{{ plans_url }}" class="{% if request.path == plans_url %}active{% endif %}">Plans</a></li>
+    </ul>
+
+    <!-- PROFILE (right) -->
+    <div class="rs-right">
+
+      {% if request.user.is_authenticated %}
+      {% url 'userprofile' as profile_url %}
+      {% url 'logout' as logout_url %}
+      <div class="rs-acc" id="rsAcc">
+        <button type="button" class="rs-chip" id="rsChip" aria-haspopup="true" aria-expanded="false">
+          <span class="rs-av">{{ request.user.username|first|upper }}</span>
+          <span class="rs-who"><b>{{ request.user.username }}</b><small>My account</small></span>
+          <svg class="i"><use href="#h-chev"/></svg>
+        </button>
+        <div class="rs-menu">
+          <div class="rs-menu-top">
+            <span class="rs-av">{{ request.user.username|first|upper }}</span>
+            <div>
+              <b>{{ request.user.username }}</b>
+              <small>{{ request.user.email }}</small>
+            </div>
+          </div>
+          <a href="{{ profile_url }}"><svg class="i"><use href="#h-user"/></svg> My Profile</a>
+          <a href="{{ profile_url }}#bookings"><svg class="i"><use href="#h-bed"/></svg> My Bookings</a>
+          <a href="{{ profile_url }}#saved"><svg class="i"><use href="#h-heart"/></svg> Saved Rooms</a>
+          <hr>
+          {% if logout_url %}
+          <form method="POST" action="{{ logout_url }}">
+            {% csrf_token %}
+            <button type="submit" class="rs-item out"><svg class="i"><use href="#h-out"/></svg> Log out</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+      {% else %}
+      <a href="{% url 'login' %}" class="rs-btn"><svg class="i"><use href="#h-login"/></svg> <span>Login</span></a>
+      {% endif %}
+
+      <button type="button" class="rs-burger" id="rsBurger" aria-label="Toggle menu" aria-expanded="false">
+        <svg class="i m"><use href="#h-menu"/></svg>
+        <svg class="i x"><use href="#h-close"/></svg>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<script>
+(function () {
+  var head = document.getElementById('rsHead');
+  var burger = document.getElementById('rsBurger');
+  var acc = document.getElementById('rsAcc');
+  var chip = document.getElementById('rsChip');
+  var links = document.getElementById('rsLinks');
+  var ind = document.getElementById('rsInd');
+
+  /* background deepens on scroll */
+  function onScroll() { head.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* sliding indicator */
+  var anchors = links.querySelectorAll('a');
+  var activeLink = links.querySelector('a.active');
+  function place(el) {
+    if (!el || window.innerWidth <= 900) { ind.style.opacity = 0; return; }
+    var linksRect = links.getBoundingClientRect();
+    var elRect = el.getBoundingClientRect();
+    ind.style.width = elRect.width + 'px';
+    ind.style.transform = 'translateX(' + (elRect.left - linksRect.left) + 'px)';
+    ind.style.opacity = 1;
+  }
+  anchors.forEach(function (a) {
+    a.addEventListener('mouseenter', function () { place(a); });
+    a.addEventListener('focus', function () { place(a); });
+  });
+  links.addEventListener('mouseleave', function () { place(activeLink); });
+  window.addEventListener('resize', function () { place(activeLink); });
+  /* position the active pill with no animation on first paint */
+  ind.style.transition = 'none'; place(activeLink);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { ind.style.transition = ''; }); });
+
+  /* mobile menu */
+  burger.addEventListener('click', function () {
+    var open = head.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  anchors.forEach(function (a) { a.addEventListener('click', function () { head.classList.remove('menu-open'); }); });
+
+  /* account dropdown */
+  if (acc) {
+    chip.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = acc.classList.toggle('open');
+      chip.setAttribute('aria-expanded', open);
+    });
+    document.addEventListener('click', function (e) {
+      if (!acc.contains(e.target)) { acc.classList.remove('open'); chip.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { head.classList.remove('menu-open'); if (acc) acc.classList.remove('open'); }
+  });
+
+  /* loader */
+  var loader = document.getElementById('loader');
+  function hideLoader() { if (loader) { loader.classList.add('rs-hide'); setTimeout(function () { loader.style.display = 'none'; }, 600); } }
+  window.addEventListener('load', hideLoader);
+  setTimeout(hideLoader, 4000); /* safety net */
+})();
+</script>

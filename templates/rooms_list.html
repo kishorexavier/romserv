@@ -1,0 +1,159 @@
+{% load static %}
+{% include 'header.html' %}
+
+<title>Find Your Room</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/rooms.css' %}">
+
+<body>
+
+<!-- ===== ICON SPRITE (Lucide-style line icons) ===== -->
+<svg class="sprite-hidden" width="0" height="0" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-mars" viewBox="0 0 24 24"><circle cx="10" cy="14" r="6"/><path d="m14.5 9.5 6-6"/><path d="M15 3.5h5.5V9"/></symbol>
+  <symbol id="i-venus" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 15v7"/><path d="M9 19h6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8"/></symbol>
+</svg>
+
+<main class="rm">
+
+  <!-- ===== TOP ===== -->
+  <section class="rm-top">
+    <div class="wrap">
+      <span class="rm-pill"><b><svg class="i"><use href="#i-spark"/></svg></b> Verified rooms, direct owner contact</span>
+      <h1>Find a place that <span>feels like home.</span></h1>
+      <p>Browse PGs, hostels and rentals. Choose a section, refine by category and connect with owners directly.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <!-- ===== FILTER BAR ===== -->
+    <div class="rm-bar">
+
+      <!-- GENDER FILTER -->
+      <div class="rm-seg">
+        <a href="?gender=gents" class="{% if selected_gender == 'gents' %}active{% endif %}">
+          <svg class="i"><use href="#i-mars"/></svg> Gents
+        </a>
+        <a href="?gender=ladies" class="{% if selected_gender == 'ladies' %}active{% endif %}">
+          <svg class="i"><use href="#i-venus"/></svg> Ladies
+        </a>
+      </div>
+
+      <!-- CATEGORY FILTER -->
+      {% if selected_gender %}
+      <div class="rm-chips">
+        {% for cat in categories %}
+          <a href="?gender={{ selected_gender }}&category={{ cat.id }}"
+             class="{% if selected_category == cat.id|stringformat:'s' %}active{% endif %}">
+            {{ cat.name }}
+          </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+    </div>
+
+    <!-- ===== RESULTS ===== -->
+    <section class="rm-results">
+
+      {% if rooms %}
+      <div class="rm-meta">
+        <h2>{% if selected_gender == 'ladies' %}Rooms for Ladies{% elif selected_gender == 'gents' %}Rooms for Gents{% else %}Available Rooms{% endif %}</h2>
+        <span><b>{{ rooms|length }}</b> room{{ rooms|length|pluralize }} available</span>
+      </div>
+      {% endif %}
+
+      <div class="rm-grid">
+
+        {% if rooms %}
+          {% for room in rooms %}
+          <article class="rm-card rm-card-enter">
+
+            <!-- IMAGE -->
+            <div class="rm-media">
+              {% if room.image %}
+                <img src="{{ room.image.url }}" alt="{{ room.title }}" loading="lazy">
+              {% else %}
+                <div class="rm-ph"><svg class="i"><use href="#i-home"/></svg></div>
+              {% endif %}
+              <span class="rm-tag"><i></i> Available</span>
+              <button type="button" class="rm-fav" data-id="{{ room.id }}" aria-label="Save room">
+                <svg class="i"><use href="#i-heart"/></svg>
+              </button>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="rm-info">
+              <span class="rm-loc"><svg class="i"><use href="#i-pin"/></svg> {{ room.location }}</span>
+              <h2>{{ room.title }}</h2>
+              <p class="rm-desc">{{ room.description|truncatewords:12 }}</p>
+
+              <div class="rm-foot">
+                <div class="rm-price">₹{{ room.price }}<small>per month</small></div>
+
+                {% if user.is_authenticated %}
+                  <a href="{% url 'room_detail' room.id %}" class="rm-go">View <span><svg class="i"><use href="#i-arrow"/></svg></span></a>
+                {% else %}
+                  <a href="{% url 'login' %}?next={% url 'room_detail' room.id %}" class="rm-go">View <span><svg class="i"><use href="#i-arrow"/></svg></span></a>
+                {% endif %}
+              </div>
+            </div>
+
+          </article>
+          {% endfor %}
+
+        {% elif selected_gender %}
+          <div class="rm-empty">
+            <div class="rm-ring"><svg class="i"><use href="#i-search"/></svg></div>
+            <h3>No rooms found</h3>
+            <p>Nothing is listed for this selection yet. Try a different category or check back soon.</p>
+          </div>
+
+        {% else %}
+          <div class="rm-empty">
+            <div class="rm-ring"><svg class="i"><use href="#i-home"/></svg></div>
+            <h3>Choose a section to get started</h3>
+            <p>Select Gents or Ladies to view available rooms.</p>
+            <div class="rm-seg">
+              <a href="?gender=gents"><svg class="i"><use href="#i-mars"/></svg> Gents</a>
+              <a href="?gender=ladies"><svg class="i"><use href="#i-venus"/></svg> Ladies</a>
+            </div>
+          </div>
+        {% endif %}
+
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+/* remember saved rooms in this browser */
+(function () {
+  var KEY = 'savedRooms', saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  document.querySelectorAll('.rm-fav').forEach(function (b) {
+    var id = b.dataset.id;
+    if (saved.indexOf(id) > -1) b.classList.add('on');
+    b.addEventListener('click', function () {
+      b.classList.toggle('on');
+      var i = saved.indexOf(id);
+      if (i > -1) saved.splice(i, 1); else saved.push(id);
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
+{% include 'footer.html' %}

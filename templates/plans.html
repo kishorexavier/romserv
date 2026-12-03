@@ -1,0 +1,71 @@
+{% include 'header.html' %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plans | RoomServe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/plans.css' %}">
+</head>
+
+<body>
+  <main>
+    <div class="plans-header">
+      <h1>Choose Your Perfect Plan</h1>
+      <p>Simple pricing. No hidden charges.</p>
+    </div>
+
+    {% if active_plan %}
+      <div class="active-plan">
+        ✅ You are currently on <strong>{{ active_plan.plan.name }}</strong>
+      </div>
+    {% endif %}
+
+    <div class="plans">
+      {% for plan in plans %}
+        <article class="card{% if active_plan and active_plan.plan.id == plan.id %} active-card{% endif %}{% if forloop.counter == 2 %} popular{% endif %}">
+          {% if forloop.counter == 2 %}
+            <div class="badge">BEST</div>
+          {% endif %}
+
+          <div class="plan-name">{{ plan.name }}</div>
+          <div class="price">₹{{ plan.price }}</div>
+
+          <ul class="features">
+            <li>{{ plan.booking_limit }} Bookings</li>
+            <li>{{ plan.duration_days }} Days Access</li>
+
+            {% if plan.feature_list %}
+              {% for feature in plan.feature_list %}
+                <li>{{ feature }}</li>
+              {% endfor %}
+            {% endif %}
+          </ul>
+
+          {% if active_plan and active_plan.plan.id == plan.id %}
+            <div class="active-status">Active Plan</div>
+            <div class="remaining">Remaining: {{ active_plan.remaining_bookings }}</div>
+            <div class="expiry">Valid until {{ active_plan.end_date|date:"d M Y" }}</div>
+            <form method="POST" action="{% url 'cancel_subscription' %}" class="cancel-form">
+              {% csrf_token %}
+              <button type="submit" class="cancel-plan" onclick="return confirm('Cancel your current subscription?');">
+                Cancel Plan
+              </button>
+            </form>
+          {% else %}
+            <form method="POST" action="{% url 'subscribe_plan' plan.id %}" class="subscribe-form">
+              {% csrf_token %}
+              <button type="submit" class="btn">Subscribe</button>
+            </form>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>

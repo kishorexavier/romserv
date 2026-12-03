@@ -1,0 +1,26 @@
+:root { --ink:#182033; --muted:#7b8497; --purple:#6758d9; --purple-dark:#5544c3; --line:#e8eaf1; --surface:#f7f8fc; }
+* { box-sizing:border-box; }
+html, body { margin:0; min-height:100%; }
+body { font-family:'Poppins',sans-serif; background:#f3f4f8; color:var(--ink); }
+.login-page { min-height:calc(100vh - 72px); display:grid; grid-template-columns:minmax(420px,46%) 1fr; background:#fff; }
+.login-panel { display:flex; align-items:center; justify-content:center; padding:48px 7%; }
+.login-card { width:min(100%,400px); }
+.login-card h2 { margin:0 0 8px; font-size:38px; text-align:left; }
+.login-subtitle { margin:0 0 28px; color:var(--muted); }
+.input-box { margin-bottom:18px; }
+.input-box label { display:block; margin-bottom:7px; font-size:13px; font-weight:700; }
+.input-box input { width:100%; height:52px; padding:0 16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); outline:none; }
+.input-box input:focus { border-color:#9186df; background:#fff; box-shadow:0 0 0 4px rgba(103,88,217,.10); }
+.password-box { position:relative; }
+.password-box span { position:absolute; right:15px; top:41px; cursor:pointer; }
+.options { display:flex; justify-content:space-between; font-size:13px; margin:4px 0 18px; }
+.options a, .extra a { color:var(--purple); font-weight:700; text-decoration:none; }
+.btn-login { width:100%; height:54px; border:0; border-radius:12px; background:linear-gradient(135deg,var(--purple),var(--purple-dark)); color:white; font-weight:700; cursor:pointer; box-shadow:0 14px 28px rgba(103,88,217,.24); }
+.message { margin-bottom:16px; padding:12px; border-radius:10px; background:#fff5f5; color:#b42318; text-align:center; }
+.extra { margin-top:18px; text-align:center; color:var(--muted); font-size:14px; }
+.right { padding:60px; display:flex; flex-direction:column; justify-content:flex-end; color:white; background:linear-gradient(145deg,rgba(17,24,39,.18),rgba(17,24,39,.64)),url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85') center/cover; }
+.right h1 { max-width:600px; margin:0 0 12px; font-size:52px; line-height:1.05; }
+.right p { margin:0 0 24px; }
+.features { display:flex; flex-wrap:wrap; gap:10px; }
+.feature { padding:10px 14px; border:1px solid rgba(255,255,255,.18); border-radius:999px; background:rgba(255,255,255,.12); }
+@media(max-width:900px) { .login-page { grid-template-columns:1fr; } .right { order:-1; min-height:260px; padding:32px 24px; } .right h1 { font-size:36px; } .login-panel { padding:42px 24px 56px; } }

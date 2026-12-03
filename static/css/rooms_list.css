@@ -1,0 +1,191 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ffffff, #ffffff);
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 70px 50px 80px;
+}
+
+/* ===== TITLE ===== */
+.title {
+    text-align: center;
+    font-size: 34px;
+    color: #1e293b;
+    margin-bottom: 25px;
+}
+
+/* ===== GENDER FILTER ===== */
+.gender-filter {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.gender-filter a {
+    padding: 10px 22px;
+    border-radius: 25px;
+    background: #e2e8f0;
+    color: #334155;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.gender-filter a:hover {
+    background: #3b82f6;
+    color: white;
+}
+
+.gender-filter a.active {
+    background: #2563eb;
+    color: white;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* ===== CATEGORY FILTER ===== */
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 35px; /* 🔥 space before cards */
+}
+
+.categories a {
+    padding: 8px 18px;
+    border-radius: 20px;
+    background: #f1f5f9;
+    color: #334155;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.categories a:hover {
+    background: #3b82f6;
+    color: white;
+}
+
+.categories a.active {
+    background: #2563eb;
+    color: white;
+}
+
+/* ===== GRID ===== */
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-content: center;
+    gap: 30px; /* 🔥 main spacing */
+}
+
+/* ===== CARD ===== */
+.card {
+    width: 320px;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+/* Hover */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.15);
+}
+
+/* ===== IMAGE ===== */
+.img-box {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: 0.3s;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+/* ===== CONTENT ===== */
+.card-content {
+    padding: 15px;
+}
+
+/* Title */
+.card-content h2 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: #1e293b;
+}
+
+/* Description */
+.card-content p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+/* ===== INFO ===== */
+.info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    background: linear-gradient(to right, #3b82f6, #2563eb);
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: linear-gradient(to right, #2563eb, #1d4ed8);
+}
+
+/* ===== EMPTY TEXT ===== */
+.empty-msg {
+    text-align: center;
+    margin-top: 40px;
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .room-grid {
+        grid-template-columns: repeat(auto-fit, 280px);
+        gap: 20px;
+    }
+
+    .card {
+        width: 280px;
+    }
+
+    .title {
+        font-size: 26px;
+    }
+}

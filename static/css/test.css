@@ -1,0 +1,637 @@
+
+
+/* ===== HERO ===== */
+.hero{
+    width:100%;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+/* SLIDER */
+.slider-box{
+    width:100%;
+    height:100%;
+    position:relative;
+}
+
+/* SLIDES */
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:opacity 0.8s ease;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+/* IMAGE */
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* OVERLAY */
+.slide::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    top:0;
+    left:0;
+}
+
+/* TEXT */
+.slide-content{
+    position:absolute;
+    top:50%;
+    left:60px;
+    transform:translateY(-50%);
+    z-index:2;
+}
+
+.slide-content h1{
+    font-size:48px;
+    font-weight:600;
+}
+
+.slide-content p{
+    margin-top:10px;
+    font-size:18px;
+    opacity:0.9;
+}
+
+/* SLIDER BUTTONS */
+.prev, .next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.5);
+    color:white;
+    border:none;
+    padding:12px 16px;
+    cursor:pointer;
+    border-radius:50%;
+    z-index:3;
+}
+
+.prev{ left:20px; }
+.next{ right:20px; }
+
+.prev:hover, .next:hover{
+    background:#38bdf8;
+}
+
+/* index btn*/
+
+
+.start-btn {
+    position: fixed;
+    bottom: -60%;
+    background: linear-gradient(135deg, #ff7a18, #ffb347);
+    color: white;
+    padding: 14px 32px;
+    font-size: 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: 0.3s ease;
+}
+
+.start-btn:hover {
+    transform: scale(1.08);
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+}
+/* ===== FEATURES ===== */
+
+/* FLOATING BOX BASE */
+.float-box{
+    position:absolute;
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    padding:15px;
+    border-radius:14px;
+
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+
+    color:#000;
+    font-size:20px;
+    font-weight:500;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+
+    z-index:10; /* IMPORTANT */
+}
+/* ===== SLIDER DOTS ===== */
+.slider-dots{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:10px;
+    z-index:10;
+}
+
+.dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.5);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.dot.active{
+    background:#ff0000;
+    transform:scale(1.3);
+}
+
+.dot:hover{
+    background:#ffffff;
+}
+/* slide dot end */
+
+/* ICON */
+.float-icon{
+    background:#000000;
+    color:rgb(0, 0, 0);
+    padding:6px;
+    border-radius:8px;
+    font-size:12px;
+}
+
+/* POSITION */
+.box1{
+    top:45%;
+    left:60%;
+    transform:rotate(-90deg);
+}
+
+.box2{
+    top:65%;
+    left:80%;
+}
+
+/* SMOOTH FLOAT ANIMATION */
+.box1, .box2{
+    animation:floatMove 4s ease-in-out infinite;
+}
+
+@keyframes floatMove{
+    0%{ transform:translateY(0px); }
+    50%{ transform:translateY(-12px); }
+    100%{ transform:translateY(0px); }
+}
+/* floating end */
+
+/* 
+notification */
+/* ===== BELL ===== */
+.notification-bell{
+    position: fixed;
+    top: 20px;
+    right: 25%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* COUNT BADGE */
+.notification-bell .count{
+    position: absolute;
+    top: -5px;
+    right: -6px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+/* ===== DROPDOWN ===== */
+.notification-bell .dropdown{
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 300px;
+
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.4);
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+
+    overflow: hidden;
+    z-index: 9999;
+}
+
+/* HEADER */
+.dropdown h4{
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 600;
+
+    background: linear-gradient(135deg,#111,#374151);
+    color: #fff;
+}
+
+/* ITEM */
+.noti-item{
+    display: flex;
+    gap: 12px;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+
+    transition: all 0.25s ease;
+    position: relative;
+}
+
+/* HOVER EFFECT */
+.noti-item:hover{
+    background: rgba(59,130,246,0.08);
+    transform: translateX(3px);
+}
+
+/* LEFT ACCENT LINE */
+.noti-item::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: #3b82f6;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.noti-item:hover::before{
+    opacity: 1;
+}
+
+/* ICON */
+.noti-icon{
+    background: linear-gradient(135deg,#3b82f6,#6366f1);
+    color: white;
+    padding: 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+}
+
+/* TEXT */
+.noti-text strong{
+    font-size: 13px;
+    font-weight: 600;
+    color: #111;
+}
+
+.noti-text p{
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 3px;
+}
+
+/* EMPTY */
+.empty{
+    padding: 15px;
+    text-align: center;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* SHOW */
+.notification-bell:hover .dropdown{
+    display: block;
+}
+
+
+/* ===== LOADER ===== */
+
+#loader{
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity 0.3s ease;
+}
+
+.spinner{
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e5e7eb;
+    border-top: 4px solid #111;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{ transform: rotate(360deg); }
+}
+
+
+/* TOGGLE BUTTON */
+#togglePricing {
+    position: fixed;
+    right: 20px;
+    bottom: 40px;
+    background: linear-gradient(45deg, #ff6b00, #ff3d00);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    z-index: 999;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+/* PANEL */
+#pricingPanel {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 300px;
+
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
+}
+
+/* CLOSE BUTTON */
+#closePricing {
+    position: absolute;
+    top: -25px;
+    right: -10px;
+    background: red;
+    color: white;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 25px;
+    cursor: pointer;
+}
+
+/* CARD */
+.pricing-card {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+.pricing-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ACTIVE PLAN */
+.pricing-card.active {
+    border: 2px solid #ff6b00;
+}
+
+/* PRICE */
+.price {
+    font-size: 20px;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+/* LIST */
+.pricing-card ul {
+    padding-left: 15px;
+    font-size: 13px;
+}
+
+/* BUTTON */
+.pricing-card button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #ff6b00, #ff3d00);
+    color: white;
+    cursor: pointer;
+}
+
+/* below index */
+/* CARD */
+.feature-modern {
+    padding: 80px 5%;
+    background: #f5f7fa;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h2 {
+    font-size: 2.4rem;
+    color: #111;
+}
+
+.header p {
+    color: #555;
+}
+
+/* WRAPPER */
+.scroll-wrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* TRACK */
+.feature-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+}
+
+/* CARD (FIXED VISIBILITY) */
+.feature-card {
+    min-width: 260px;
+    flex-shrink: 0;
+
+    background:#4975e6;  /* 🔥 ensures visible */
+    color: #111;           /* 🔥 text visible */
+
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* TEXT */
+.feature-card h3 {
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.feature-card p {
+    color: #ffffff;
+}
+
+
+/* testmonial */
+.testimonial-pro {
+  padding: 100px 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #5f0fdc, #8f2bff);
+}
+
+/* TITLE */
+.testimonial-pro h2 {
+  font-size: 40px;
+  font-weight: 300;
+  margin-bottom: 60px;
+}
+
+.testimonial-pro h2 span {
+  font-weight: 700;
+}
+
+.testimonial-pro h2 strong {
+  font-weight: 800;
+}
+
+/* SLIDER */
+.slider-wrapper {
+  position: relative;
+  max-width: 1100px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.slider {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.6s ease;
+}
+
+/* CARD */
+/* CARD FIX */
+.t-card {
+  background: #fff;
+  color: #333;
+  border-radius: 12px;
+  padding: 30px 25px;
+
+  min-width: calc(33.33% - 14px);
+  box-sizing: border-box;
+
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+
+  text-align: center;
+  position: relative;
+
+  /* ✅ IMPORTANT FIX */
+  height: auto;
+  min-height: 260px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  overflow: visible; /* 🔥 prevents text cut */
+}
+
+/* IMAGE */
+.t-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-top: 0px;
+  border: 5px solid white;
+left: 110px;
+  position: relative;
+  z-index: 2;
+}
+
+/* TEXT */
+.t-card h4 {
+  margin: 10px 0 5px;
+}
+
+.t-card span {
+  font-size: 14px;
+  color: #777;
+}
+
+.stars {
+  color: gold;
+  margin: 10px 0;
+}
+
+.t-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 10px;
+
+  /* ✅ FIX TEXT CUT */
+  overflow: visible;
+  word-wrap: break-word;
+}
+
+/* ARROWS */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  font-size: 30px;
+  color: white;
+  cursor: pointer;
+}
+
+.left { left: -40px; }
+.right { right: -40px; }
+
+/* DOTS */
+.dots {
+  margin-top: 30px;
+}
+
+.dots span {
+  height: 10px;
+  width: 10px;
+  background: rgba(255,255,255,0.5);
+  display: inline-block;
+  margin: 5px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dots .active {
+  background: white;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .t-card { min-width: 100%; }
+}

@@ -1,0 +1,117 @@
+{% include 'header.html' %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | RoomServe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+
+<body>
+<main class="register-page">
+  <section class="register-panel">
+    <div class="register-card">
+      <div class="brand-mark" aria-hidden="true">⌂</div>
+      <h1>Create your account</h1>
+      <p class="subtitle">Join RoomServe and find your next perfect place.</p>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        {% if form.errors %}
+          <div class="error-box">
+            {% for field in form %}
+              {% for error in field.errors %}<p>{{ error }}</p>{% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="id_username">Username</label>
+            <div class="input-wrap">
+              {{ form.username }}
+              <span class="field-icon" aria-hidden="true">@</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="id_email">Email address</label>
+            <div class="input-wrap">
+              {{ form.email }}
+              <span class="field-icon" aria-hidden="true">✉</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="id_password">Password</label>
+            <div class="input-wrap">
+              {{ form.password }}
+              <button type="button" class="field-icon password-toggle" id="passwordToggle" aria-label="Show password">◉</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="id_phone">Phone number</label>
+            <div class="input-wrap">
+              {{ form.phone }}
+              <span class="field-icon" aria-hidden="true">⌕</span>
+            </div>
+          </div>
+
+          <label class="terms">
+            <input type="checkbox" required>
+            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span>
+          </label>
+
+          <button type="submit" class="submit-btn">Create account →</button>
+        </div>
+      </form>
+
+      <p class="login-text">Already have an account? <a class="login-link" href="{% url 'login' %}">Sign in</a></p>
+    </div>
+  </section>
+
+  <section class="visual-panel">
+    <div class="visual-content">
+      <h2>Find a place<br>that feels right.</h2>
+      <p>Discover thoughtfully selected rooms and trusted services, all in one simple and secure place.</p>
+      <div class="feature-row">
+        <div class="feature-pill">✓ Easy booking</div>
+        <div class="feature-pill">✓ Verified listings</div>
+        <div class="feature-pill">✓ 24/7 support</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const passwordInput = document.querySelector('#id_password');
+const passwordToggle = document.getElementById('passwordToggle');
+
+if (passwordInput && passwordToggle) {
+  passwordToggle.addEventListener('click', function () {
+    const isPassword = passwordInput.type === 'password';
+    passwordInput.type = isPassword ? 'text' : 'password';
+    passwordToggle.textContent = isPassword ? '◌' : '◉';
+    passwordToggle.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+  });
+}
+
+for (const input of document.querySelectorAll('.input-wrap input')) {
+  if (!input.placeholder) {
+    const label = input.closest('.form-group')?.querySelector('label')?.textContent;
+    input.placeholder = label ? `Enter ${label.toLowerCase()}` : '';
+  }
+}
+</script>
+</body>
+</html>
+

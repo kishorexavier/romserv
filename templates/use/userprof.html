@@ -1,0 +1,206 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account</title>
+
+<link rel="stylesheet" href="{% static 'css/userprofile.css' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <main class="profile-page">
+       
+
+        <section class="stats-grid">
+            <article class="stat-card accent-red">
+                <div class="stat-icon">
+                    <i class="ri-calendar-check-line"></i>
+                </div>
+                <div>
+                    <p class="stat-label">Bookings</p>
+                    <h3>{{ bookings|length }}</h3>
+                    <span class="stat-meta">Active room reservations</span>
+                </div>
+            </article>
+
+            <article class="stat-card accent-blue">
+                <div class="stat-icon">
+                    <i class="ri-heart-line"></i>
+                </div>
+                <div>
+                    <p class="stat-label">Saved Rooms</p>
+                    <h3>{{ saves|length }}</h3>
+                    <span class="stat-meta">Favorites you bookmarked</span>
+                </div>
+            </article>
+
+            <article class="stat-card accent-gold">
+                <div class="stat-icon">
+                    <i class="ri-service-line"></i>
+                </div>
+                <div>
+                    <p class="stat-label">Services</p>
+                    <h3>{{ service_bookings|length }}</h3>
+                    <span class="stat-meta">Requested support services</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <aside class="panel profile-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="panel-kicker">Personal Info</p>
+                        <h2>Account Details</h2>
+                    </div>
+                    <span class="status-pill">Verified</span>
+                </div>
+
+                <div class="profile-summary">
+                    <div class="profile-avatar-large">
+                        {{ request.user.username|first|upper }}
+                    </div>
+                    <div>
+                        <h3>{{ request.user.username }}</h3>
+                        <p>{{ request.user.email }}</p>
+                    </div>
+                </div>
+
+                <div class="detail-list">
+                    <div class="detail-item">
+                        <span>Username</span>
+                        <strong>{{ request.user.username }}</strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Email Address</span>
+                        <strong>{{ request.user.email }}</strong>
+                    </div>
+                    <div class="detail-item">
+                        <span>Phone Number</span>
+                        <strong>{{ request.user.userprofile.phone|default:"Not added yet" }}</strong>
+                    </div>
+                </div>
+
+                <button class="primary-btn" type="button">Edit Profile</button>
+            </aside>
+
+            <div class="content-stack">
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-kicker">Reservations</p>
+                            <h2>My Bookings</h2>
+                        </div>
+                    </div>
+
+                    {% if bookings %}
+                    <div class="item-list">
+                        {% for booking in bookings %}
+                        <article class="list-item">
+                            <a href="{% url 'room_detail' booking.room.id %}" class="item-main">
+                                <img src="{{ booking.room.image.url }}" alt="{{ booking.room.title }}" class="item-image">
+                                <div class="item-copy">
+                                    <h4>{{ booking.room.title }}</h4>
+                                    <p>Review your room details and stay information.</p>
+                                </div>
+                            </a>
+
+                            <form method="POST" action="{% url 'cancel_booking' booking.id %}">
+                                {% csrf_token %}
+                                <button class="ghost-btn danger-btn" type="submit">Cancel</button>
+                            </form>
+                        </article>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="ri-calendar-event-line"></i>
+                        <p>No bookings yet.</p>
+                    </div>
+                    {% endif %}
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-kicker">Wishlist</p>
+                            <h2>Saved Rooms</h2>
+                        </div>
+                    </div>
+
+                    {% if saves %}
+                    <div class="item-list">
+                        {% for save in saves %}
+                        <article class="list-item">
+                            <a href="{% url 'room_detail' save.room.id %}" class="item-main">
+                                <img src="{{ save.room.image.url }}" alt="{{ save.room.title }}" class="item-image">
+                                <div class="item-copy">
+                                    <h4>{{ save.room.title }}</h4>
+                                    <p>Access your saved room and continue exploring options.</p>
+                                </div>
+                            </a>
+
+                            <form method="POST" action="{% url 'remove_save' save.id %}">
+                                {% csrf_token %}
+                                <button class="ghost-btn" type="submit">Remove</button>
+                            </form>
+                        </article>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="ri-heart-3-line"></i>
+                        <p>No saved rooms yet.</p>
+                    </div>
+                    {% endif %}
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="panel-kicker">Support</p>
+                            <h2>My Services</h2>
+                        </div>
+                    </div>
+
+                    {% if service_bookings %}
+                    <div class="item-list">
+                        {% for booking in service_bookings %}
+                        <article class="list-item">
+                            <div class="item-main">
+                                <img src="{{ booking.service.image.url }}" alt="{{ booking.service.name }}" class="item-image">
+                                <div class="item-copy">
+                                    <h4>{{ booking.service.name }}</h4>
+                                    <p><strong>Date:</strong> {{ booking.date }} | <strong>Time:</strong> {{ booking.time_slot }}</p>
+                                    <p><strong>Booking ID:</strong> {{ booking.booking_id|slice:":8" }}</p>
+                                </div>
+                            </div>
+
+                            <form method="POST" action="{% url 'cancel_service' booking.id %}">
+                                {% csrf_token %}
+                                <button class="ghost-btn danger-btn" type="submit">Cancel</button>
+                            </form>
+                        </article>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="ri-service-line"></i>
+                        <p>No services yet.</p>
+                    </div>
+                    {% endif %}
+                </section>
+            </div>
+        </section>
+    </main>
+
+    {% include 'footer.html' %}
+</body>
+</html>
